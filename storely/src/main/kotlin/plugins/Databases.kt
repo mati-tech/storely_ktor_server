@@ -20,6 +20,7 @@ import org.jetbrains.exposed.sql.*
 //        password = "@Mati2025"
 //    )
 //}
+
 fun Application.configureDatabases() {
     val jdbcURL = System.getenv("DATABASE_URL") ?: "jdbc:postgresql://localhost:5432/storelydb?user=postgres&password=@Mati2025"
     Database.connect(
@@ -63,6 +64,7 @@ fun Application.configureDatabases() {
 //    }
 //}
 fun Application.connectToPostgres(embedded: Boolean): Connection {
+
     Class.forName("org.postgresql.Driver")
     if (embedded) {
         log.info("Using embedded H2 database for testing; replace this flag to use postgres")
@@ -72,4 +74,5 @@ fun Application.connectToPostgres(embedded: Boolean): Connection {
         log.info("Connecting to postgres database at $url")
         return DriverManager.getConnection(url)
     }
+
 }
