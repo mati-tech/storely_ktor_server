@@ -8,7 +8,6 @@ import org.jetbrains.exposed.dao.id.EntityID
 
 class UserDao(id: EntityID<Int>) : IntEntity(id) {
     companion object : IntEntityClass<UserDao>(UsersTable)
-
     var name by UsersTable.name
     var email by UsersTable.email
     var password by UsersTable.password
