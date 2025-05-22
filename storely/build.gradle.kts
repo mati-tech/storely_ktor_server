@@ -46,6 +46,11 @@ dependencies {
     implementation("org.jetbrains.exposed:exposed-jdbc:0.59.0")
     implementation("org.jetbrains.exposed:exposed-java-time:0.59.0")
 
+    implementation("io.ktor:ktor-server-auth:3.1.2")
+    implementation("io.ktor:ktor-server-auth-jwt:3.1.2")
+    implementation("com.auth0:java-jwt:4.4.0")
+    implementation("org.springframework.security:spring-security-core:5.6.2")
+
     implementation(libs.ktor.server.config.yaml)
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test.junit)

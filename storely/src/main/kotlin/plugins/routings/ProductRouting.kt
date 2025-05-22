@@ -20,6 +20,17 @@ fun Application.configureProductRouting(repository: ProductRepository) {
                 return@get
             }
 
+            get("/byCategoryId/{idCategory}") {
+                val categoryId = call.parameters["idCategory"]?.toIntOrNull()
+                if (categoryId == null) {
+                    call.respond(HttpStatusCode.BadRequest, "Invalid category ID")
+                    return@get
+                }
+
+                val products = repository.findByCategoryId(categoryId) // Custom method to get list
+                call.respond(products)
+            }
+
             get("/byId/{productId}") {
                 val productId = call.parameters["productId"]?.toIntOrNull()
                 if (productId == null) {
@@ -33,6 +44,8 @@ fun Application.configureProductRouting(repository: ProductRepository) {
                 }
                 call.respond(product)
             }
+
+
 
             get("/search") {
                 val name = call.request.queryParameters["name"]

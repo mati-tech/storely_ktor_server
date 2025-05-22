@@ -7,8 +7,11 @@ import com.mati.plugins.routings.*
 import com.mati.repositories.FavoriteRepository
 import com.mati.repositories.PaymentRepository
 import com.mati.repositories.impl.*
+import com.mati.utils.JwtConfig
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
+import io.ktor.server.auth.*
+import io.ktor.server.auth.jwt.*
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import io.ktor.server.plugins.contentnegotiation.*
@@ -27,11 +30,22 @@ fun Application.module() {
 
     val productRepository=  ProductPostgresRepo()
     val userRepository = UserPostgresRepo()
+    val favRepository = FavPostgresRepo()
 
-
+    configureSecurity()
     configureProductRouting(productRepository)
     configureUserRouting(userRepository)
+    configureFavRouting(favRepository)
     configureDatabases()
     configureRouting()
 }
 
+
+
+fun Application.configureSecurity() {
+    install(Authentication) {
+        jwt("auth-jwt") {
+            JwtConfig.configure(this)
+        }
+    }
+}

@@ -19,7 +19,7 @@ interface UserRepository {
     suspend fun getAllUsers(): List<User>
 
     // Update a user
-    suspend fun updateUser(id: Int, user:User ): Boolean
+    suspend fun updateUser(id: Int, user: User): Boolean
 
     // Delete a user by ID
     suspend fun deleteUser(id: Int): Boolean

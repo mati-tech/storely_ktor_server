@@ -19,3 +19,16 @@ class ProductDao(id: EntityID<Int>) : IntEntity(id) {
 }
 
 // Extension function to convert DAO to Model
+fun ProductDao.toProduct(): Product {
+    return Product(
+        id = this.id.value,
+        name = this.name,
+        description = this.description,
+        price = this.price,
+        stock = this.stock,
+        categoryId = this.categoryId,
+        imageUrl = this.imageUrl,
+        createdAt = this.createdAt  // or format it as needed
+    )
+}
+

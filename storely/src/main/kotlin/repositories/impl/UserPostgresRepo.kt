@@ -2,10 +2,12 @@ package com.mati.repositories.impl
 
 import com.mati.dao.ProductDao
 import com.mati.dao.UserDao
-import com.mati.db.UsersTable
+import com.mati.db.UserTable
+//import com.mati.db.UsersTable
 import com.mati.model.Product
 import com.mati.model.User
 import com.mati.repositories.UserRepository
+import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.transactions.transaction
 
 class UserPostgresRepo : UserRepository {
@@ -13,12 +15,11 @@ class UserPostgresRepo : UserRepository {
     // Create a new User
     override suspend fun createUser(user: User): User {
         return transaction {
+            // Create the User and its associated Positions
             UserDao.new {
-                name = user.name
                 email = user.email
                 password = user.password
-                address = user.address
-                phone =  user.phone
+                fullName = user.full_name
             }.toUser()
         }
     }
@@ -33,7 +34,7 @@ class UserPostgresRepo : UserRepository {
     // Get a user by email
     override suspend fun getUserByEmail(email: String): User? {
         return transaction {
-            UserDao.find { UsersTable.email eq email }.singleOrNull()?.toUser()
+            UserDao.find { UserTable.email eq email }.singleOrNull()?.toUser()
         }
     }
 
@@ -45,15 +46,13 @@ class UserPostgresRepo : UserRepository {
     }
 
     // Update a user
-    override suspend fun updateUser(id: Int, user:User ): Boolean {
+    override suspend fun updateUser(id: Int, user: User): Boolean {
         return transaction {
             val existingUser = UserDao.findById(id) ?: return@transaction false
             existingUser.apply {
-                name = user.name
                 email = user.email
                 password = user.password
-                address = user.address
-                phone = user.phone
+                fullName = user.full_name
             }
             true
         }
@@ -71,16 +70,14 @@ class UserPostgresRepo : UserRepository {
     // Check if a user exists by email
     override suspend fun userExistsByEmail(email: String): Boolean {
         return transaction {
-            UserDao.find { UsersTable.email eq email }.count() > 0
+            UserDao.find { UserTable.email eq email }.count() > 0
         }
     }
 
     private fun UserDao.toUser() = User(
-        id = id.value,
-        name = name,
+        id = this.id.value,
         email = email,
         password = password,
-        address = address,
-        phone = phone
+        full_name = fullName,
     )
 }
