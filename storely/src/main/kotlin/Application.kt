@@ -31,11 +31,13 @@ fun Application.module() {
     val productRepository=  ProductPostgresRepo()
     val userRepository = UserPostgresRepo()
     val favRepository = FavPostgresRepo()
+    val basketRepo = BasketPostgresRepo()
 
     configureSecurity()
     configureProductRouting(productRepository)
     configureUserRouting(userRepository)
     configureFavRouting(favRepository)
+    configureBasketRouting(basketRepo)
     configureDatabases()
     configureRouting()
 }
