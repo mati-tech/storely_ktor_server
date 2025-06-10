@@ -1,14 +1,18 @@
 package com.mati.repositories.impl
 
 import com.mati.dao.BasketDao
+import com.mati.dao.ProductDao
+import com.mati.dao.toProduct
 import com.mati.db.BasketTable
 import com.mati.model.Basket
+import com.mati.model.Product
 import com.mati.repositories.BasketRepository
 import kotlinx.coroutines.Dispatchers
 import org.jetbrains.exposed.sql.Database
 import org.jetbrains.exposed.sql.and
 import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransaction
 import java.time.LocalDateTime
+import kotlin.concurrent.thread
 
 //class BasketPostgresRepo(private val db: Database) {
 //
@@ -72,17 +76,28 @@ class BasketPostgresRepo : BasketRepository {
                 this.userId = userId
                 this.productId = productId
                 this.quantity = quantity
-                this.addedAt = LocalDateTime.now()
+                this.addedAt = addedAt
+
             }
         }?.toModel()
     }
 
-    override suspend fun getBasketByUserId(userId: Int): List<Basket> {
+    override suspend fun getBasketByUserId(userId: Int): List<Product> {
         return newSuspendedTransaction(Dispatchers.IO) {
             BasketDao.find { BasketTable.userId eq userId }
-                .map { it.toModel() }
+                .mapNotNull { basket ->
+                    val productId = basket.productId
+                    ProductDao.findById(productId)?.toProduct()
+                }
         }
     }
+
+    override suspend fun getBasketForUser(userId: Int): List<Basket> {
+        return newSuspendedTransaction(Dispatchers.IO) {
+            BasketDao.find { BasketTable.userId eq userId }.map { (it.toModel()) }
+        }
+    }
+
 
     override suspend fun updateBasketItem(userId: Int, productId: Int, newQuantity: Int): Boolean {
         return newSuspendedTransaction(Dispatchers.IO) {

@@ -24,13 +24,22 @@ fun Application.configureBasketRouting(repository: BasketPostgresRepo) {
     routing {
         route("/basket") {
             // 🔹 Get basket items for a user
-            get("/{userId}") {
+            get("/products/{userId}") {
                 val userId = call.parameters["userId"]?.toIntOrNull()
                 if (userId == null) {
                     call.respond(HttpStatusCode.BadRequest, "Invalid user ID")
                     return@get
                 }
                 val items = repository.getBasketByUserId(userId)
+                call.respond(items)
+            }
+            get("/{userId}") {
+                val userId = call.parameters["userId"]?.toIntOrNull()
+                if (userId == null) {
+                    call.respond(HttpStatusCode.BadRequest, "Invalid user ID")
+                    return@get
+                }
+                val items = repository.getBasketForUser(userId)
                 call.respond(items)
             }
 

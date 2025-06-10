@@ -10,7 +10,7 @@ object BasketTable : IntIdTable("basket") {
     val userId = integer("user_id").references(UserTable.id) // Foreign key to Users table
     val productId = integer("product_id").references(ProductTable.id) // Foreign key to Products table
     val quantity = integer("quantity").default(1)
-    val addedAt = datetime("added_at")
+    val addedAt = datetime("added_at").nullable()
     // Unique constraint to avoid duplicate entries for a user-product pair
     init {
         uniqueIndex(userId, productId)

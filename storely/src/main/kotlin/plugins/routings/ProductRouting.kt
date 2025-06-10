@@ -13,13 +13,11 @@ import io.ktor.server.response.*
 fun Application.configureProductRouting(repository: ProductRepository) {
     routing {
         route("/products") {
-            // Get all products
             get {
                 val products = repository.findAll() // Use findAll() here
                 call.respond(products)
                 return@get
             }
-
             get("/byCategoryId/{idCategory}") {
                 val categoryId = call.parameters["idCategory"]?.toIntOrNull()
                 if (categoryId == null) {
@@ -30,7 +28,6 @@ fun Application.configureProductRouting(repository: ProductRepository) {
                 val products = repository.findByCategoryId(categoryId) // Custom method to get list
                 call.respond(products)
             }
-
             get("/byId/{productId}") {
                 val productId = call.parameters["productId"]?.toIntOrNull()
                 if (productId == null) {
@@ -44,9 +41,6 @@ fun Application.configureProductRouting(repository: ProductRepository) {
                 }
                 call.respond(product)
             }
-
-
-
             get("/search") {
                 val name = call.request.queryParameters["name"]
                 if (name.isNullOrBlank()) {
@@ -60,8 +54,6 @@ fun Application.configureProductRouting(repository: ProductRepository) {
                 }
                 call.respond(products)
             }
-
-
             post {
                 try {
                     val product = call.receive<Product>()
@@ -71,7 +63,24 @@ fun Application.configureProductRouting(repository: ProductRepository) {
                     call.respond(HttpStatusCode.BadRequest)
                 }
             }
-
+            put("/{productId}") {
+                val productId = call.parameters["productId"]?.toIntOrNull()
+                if (productId == null) {
+                    call.respond(HttpStatusCode.BadRequest, "Invalid product ID")
+                    return@put
+                }
+                try {
+                    val product = call.receive<Product>()
+                    val updated = repository.update(productId, product)
+                    if (updated) {
+                        call.respond(HttpStatusCode.OK, "Product updated successfully")
+                    } else {
+                        call.respond(HttpStatusCode.NotFound, "Product not found")
+                    }
+                } catch (e: Exception) {
+                    call.respond(HttpStatusCode.BadRequest, "Invalid product data")
+                }
+            }
             delete("/{productId}") {
                 val productId = call.parameters["productId"]?.toIntOrNull()
                 if (productId == null) {
