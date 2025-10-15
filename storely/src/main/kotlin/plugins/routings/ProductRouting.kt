@@ -95,5 +95,4 @@ fun Application.configureProductRouting(repository: ProductRepository) {
             }
         }
     }
-
 }

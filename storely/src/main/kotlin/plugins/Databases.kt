@@ -28,6 +28,7 @@ fun Application.configureDatabases() {
         driver = "org.postgresql.Driver"
     )
 }
+
 /**
  * Makes a connection to a Postgres database.
  *

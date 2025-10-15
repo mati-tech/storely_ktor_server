@@ -15,8 +15,8 @@ import io.ktor.server.netty.*
 import io.ktor.server.plugins.contentnegotiation.*
 
 fun main(args: Array<String>) {
-    val port = System.getenv("PORT")?.toIntOrNull() ?: 8080
-    embeddedServer(Netty, port = port, module = Application::module).start(wait = true)
+//    val port = System.getenv("PORT")?.toIntOrNull() ?: 8080
+    embeddedServer(Netty, port = 8081, module = Application::module).start(wait = true)
 }
 fun Application.module() {
     install(ContentNegotiation){
@@ -37,6 +37,7 @@ fun Application.module() {
     configureDatabases()
     configureRouting()
 }
+
 fun Application.configureSecurity() {
     install(Authentication) {
         jwt("auth-jwt") {
