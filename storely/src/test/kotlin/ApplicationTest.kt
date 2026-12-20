@@ -53,7 +53,8 @@ class ApplicationTest {
         assertEquals(HttpStatusCode.Created, register.status)
 
         val stored = repository.getUserByEmail("user@example.test")
-        assertTrue(stored != null)
+            ?: error("Registered user was not persisted")
+        assertEquals("user", stored.role)
         assertNotEquals("correct-horse-battery", stored.password)
         assertTrue(stored.password.startsWith("$2"))
 
@@ -81,11 +82,12 @@ class ApplicationTest {
     fun userAdministrationRequiresAdminAndDoesNotReturnPasswordHashes() = testApplication {
         val repository = InMemoryUserRepository()
         val encoder = BCryptPasswordEncoder()
+        val adminPasswordHash = encoder.encode("admin-password")
         repository.seed(
             User(
                 id = 1,
                 email = "admin@example.test",
-                password = encoder.encode("admin-password"),
+                password = adminPasswordHash,
                 full_name = "Test Admin",
                 role = "admin",
             ),
@@ -112,7 +114,7 @@ class ApplicationTest {
         }
         assertEquals(HttpStatusCode.OK, response.status)
         assertTrue(response.bodyAsText().contains("admin@example.test"))
-        assertFalse(response.bodyAsText().contains(encoder.encode("admin-password")))
+        assertFalse(response.bodyAsText().contains(adminPasswordHash))
     }
 }
 
