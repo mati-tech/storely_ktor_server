@@ -55,7 +55,7 @@ Start PostgreSQL separately, then configure the environment:
 cd storely
 export DATABASE_URL="jdbc:postgresql://localhost:5432/storelydb?user=storely_user&password=<local-database-password>"
 export JWT_SECRET="<random-secret-at-least-32-characters>"
-./gradlew run
+bash ./gradlew run
 ```
 
 Do not commit real database credentials or JWT secrets. Keep local environment files out of version control.
@@ -65,9 +65,9 @@ Do not commit real database credentials or JWT secrets. Keep local environment f
 From the `storely/` directory:
 
 ```bash
-./gradlew test
-./gradlew build
-./gradlew run
+bash ./gradlew test
+bash ./gradlew build
+bash ./gradlew run
 ```
 
 ## Repository layout
