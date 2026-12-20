@@ -90,6 +90,8 @@ storely/
 └── build.gradle.kts
 ```
 
+See [docs/security-review.md](docs/security-review.md) for the full access-control findings and production-readiness checklist.
+
 ## Authentication and security status
 
 - `POST /register` hashes new passwords with BCrypt and forces the role to `user`.
