@@ -7,7 +7,7 @@ Storely is an Android shopping application backed by a Kotlin/Ktor REST API. Thi
 The API is organized around common e-commerce resources:
 
 - Products and categories
-- User registration and login with JWT authentication
+- User registration and login with BCrypt password hashing and JWT bearer tokens
 - Shopping baskets
 - Favourites / wish lists
 - Orders and order items
@@ -16,7 +16,7 @@ The API is organized around common e-commerce resources:
 - JSON serialization with kotlinx.serialization
 - Static content and product-upload resources
 
-The route implementations live in `storely/src/main/kotlin/plugins/routings/`. Check those files for the exact methods, request models and authentication requirements before integrating a client.
+The route implementations live in `storely/src/main/kotlin/plugins/routings/`. Check those files for the exact methods, request models and authorization requirements before integrating a client.
 
 ## Technology
 
@@ -89,6 +89,15 @@ storely/
 ├── docker-compose.yml
 └── build.gradle.kts
 ```
+
+## Authentication and security status
+
+- `POST /register` hashes new passwords with BCrypt.
+- `POST /login` verifies BCrypt hashes and issues a JWT bearer token.
+- Legacy accounts created by older code with plaintext passwords are upgraded to BCrypt after a successful login.
+- User-administration routes under `/users` require a JWT with the `admin` role. User responses omit password hashes.
+
+**Important:** the other commerce route groups (basket, favourites, orders, payments and product administration) still need complete per-user ownership and admin authorization checks. Do not expose this API to the public internet or treat it as production-ready until that access-control work is implemented and tested. The Android client in the linked private repository also needs an authenticated API integration before those routes can be protected without breaking client flows.
 
 ## Security
 
