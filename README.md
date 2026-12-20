@@ -92,9 +92,9 @@ storely/
 
 ## Authentication and security status
 
-- `POST /register` hashes new passwords with BCrypt.
+- `POST /register` hashes new passwords with BCrypt and forces the role to `user`.
 - `POST /login` verifies BCrypt hashes and issues a JWT bearer token.
-- Legacy accounts created by older code with plaintext passwords are upgraded to BCrypt after a successful login.
+- Legacy records created by older code with plaintext passwords are upgraded to BCrypt after one successful login.
 - User-administration routes under `/users` require a JWT with the `admin` role. User responses omit password hashes.
 
 **Important:** the other commerce route groups (basket, favourites, orders, payments and product administration) still need complete per-user ownership and admin authorization checks. Do not expose this API to the public internet or treat it as production-ready until that access-control work is implemented and tested. The Android client in the linked private repository also needs an authenticated API integration before those routes can be protected without breaking client flows.
