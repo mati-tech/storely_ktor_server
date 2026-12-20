@@ -56,7 +56,7 @@ class ApplicationTest {
             ?: error("Registered user was not persisted")
         assertEquals("user", stored.role)
         assertNotEquals("correct-horse-battery", stored.password)
-        assertTrue(stored.password.startsWith("\\$2"))
+        assertTrue(stored.password.startsWith("\$2"))
 
         val wrongPassword = client.post("/login") {
             contentType(ContentType.Application.Json)
