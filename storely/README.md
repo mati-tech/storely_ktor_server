@@ -1,45 +1,25 @@
-# storely
+# Storely Ktor API
 
-This project was created using the [Ktor Project Generator](https://start.ktor.io).
+This directory contains the Kotlin/Ktor backend for the Storely Android shopping application. For the project overview, local setup, Docker Compose instructions and repository structure, see the [repository README](../README.md).
 
-Here are some useful links to get you started:
+The API is built with Ktor and Netty, uses PostgreSQL through JetBrains Exposed, serializes JSON with kotlinx.serialization, and signs authentication tokens with JWT.
 
-- [Ktor Documentation](https://ktor.io/docs/home.html)
-- [Ktor GitHub page](https://github.com/ktorio/ktor)
-- The [Ktor Slack chat](https://app.slack.com/client/T09229ZC6/C0A974TJ9). You'll need to [request an invite](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up) to join.
+## Main resource groups
 
-## Features
+Route implementations are in `src/main/kotlin/plugins/routings/`:
 
-Here's a list of features included in this project:
+- `/products` — list, search and manage products.
+- `/users` — account registration and login.
+- Basket, favourites, order and payment route groups — see their corresponding routing files for exact endpoints and authorization rules.
 
-| Name                                                                   | Description                                                                        |
-| ------------------------------------------------------------------------|------------------------------------------------------------------------------------ |
-| [Routing](https://start.ktor.io/p/routing)                             | Provides a structured routing DSL                                                  |
-| [kotlinx.serialization](https://start.ktor.io/p/kotlinx-serialization) | Handles JSON serialization using kotlinx.serialization library                     |
-| [Content Negotiation](https://start.ktor.io/p/content-negotiation)     | Provides automatic content conversion according to Content-Type and Accept headers |
-| [Postgres](https://start.ktor.io/p/postgres)                           | Adds Postgres database to your application                                         |
-| [Exposed](https://start.ktor.io/p/exposed)                             | Adds Exposed database to your application                                          |
-| [Static Content](https://start.ktor.io/p/static-content)               | Serves static files from defined locations                                         |
-| [Status Pages](https://start.ktor.io/p/status-pages)                   | Provides exception handling for routes                                             |
+## Commands
 
-## Building & Running
+Run these commands from this directory:
 
-To build or run the project, use one of the following tasks:
-
-| Task                          | Description                                                          |
-| -------------------------------|---------------------------------------------------------------------- |
-| `./gradlew test`              | Run the tests                                                        |
-| `./gradlew build`             | Build everything                                                     |
-| `buildFatJar`                 | Build an executable JAR of the server with all dependencies included |
-| `buildImage`                  | Build the docker image to use with the fat JAR                       |
-| `publishImageToLocalRegistry` | Publish the docker image locally                                     |
-| `run`                         | Run the server                                                       |
-| `runDocker`                   | Run using the local docker image                                     |
-
-If the server starts successfully, you'll see the following output:
-
-```
-2024-12-04 14:32:45.584 [main] INFO  Application - Application started in 0.303 seconds.
-2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8080
+```bash
+./gradlew test
+./gradlew build
+./gradlew run
 ```
 
+The server reads `PORT`, `DATABASE_URL` and `JWT_SECRET` from the environment. The Compose setup also requires `POSTGRES_PASSWORD`. Do not commit credentials or signing keys.
