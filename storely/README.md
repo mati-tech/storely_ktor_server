@@ -17,9 +17,9 @@ Route implementations are in `src/main/kotlin/plugins/routings/`:
 Run these commands from this directory:
 
 ```bash
-./gradlew test
-./gradlew build
-./gradlew run
+bash ./gradlew test
+bash ./gradlew build
+bash ./gradlew run
 ```
 
 The server reads `PORT`, `DATABASE_URL` and `JWT_SECRET` from the environment. The Compose setup also requires `POSTGRES_PASSWORD`. Do not commit credentials or signing keys.
