@@ -1,6 +1,5 @@
 package com.mati
 
-
 import com.mati.plugins.configureDatabases
 import com.mati.plugins.configureRouting
 import com.mati.plugins.routings.*
@@ -15,14 +14,15 @@ import io.ktor.server.netty.*
 import io.ktor.server.plugins.contentnegotiation.*
 
 fun main(args: Array<String>) {
-//    val port = System.getenv("PORT")?.toIntOrNull() ?: 8080
-    embeddedServer(Netty, port = 8081, module = Application::module).start(wait = true)
+    val port = System.getenv("PORT")?.toIntOrNull() ?: 8080
+    embeddedServer(Netty, port = port, module = Application::module).start(wait = true)
 }
+
 fun Application.module() {
-    install(ContentNegotiation){
+    install(ContentNegotiation) {
         json()
     }
-    val productRepository=  ProductPostgresRepo()
+    val productRepository = ProductPostgresRepo()
     val userRepository = UserPostgresRepo()
     val favRepository = FavPostgresRepo()
     val basketRepo = BasketPostgresRepo()
